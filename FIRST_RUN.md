@@ -10,7 +10,7 @@ From the repository root:
 python3 scripts/bootstrap_local.py
 ```
 
-Or double-click `setup.command` in Finder.
+Or double-click `setup.command` in Finder. The Finder entry now opens the interactive setup wizard.
 
 This does four things:
 
@@ -39,7 +39,13 @@ python3 scripts/bootstrap_local.py --vault-path "$HOME/Documents/MyInsightVault"
    - enable bot capability
    - keep `im.message.receive_v1` subscribed
    - use long connection mode
-5. Start the local backend:
+5. Run the doctor:
+
+```bash
+python3 scripts/doctor.py
+```
+
+6. Start the local backend:
 
 ```bash
 cd backend

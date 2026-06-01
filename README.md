@@ -61,6 +61,12 @@ Fastest path:
 python3 scripts/bootstrap_local.py
 ```
 
+Interactive wizard:
+
+```bash
+python3 scripts/bootstrap_local.py --wizard
+```
+
 This will:
 
 - create the default vault at `~/Documents/InsightVault`
@@ -75,7 +81,7 @@ If you want a custom vault path:
 python3 scripts/bootstrap_local.py --vault-path "$HOME/Documents/MyInsightVault"
 ```
 
-You can also double-click `setup.command` in Finder.
+You can also double-click `setup.command` in Finder. It runs the wizard mode.
 
 ### 3. Open your personal configuration
 
@@ -115,7 +121,20 @@ More detail:
 
 - `starter-vault/99 System/Guides/feishu-bot-setup.md`
 
-### 6. Run the local client
+### 6. Run the doctor
+
+```bash
+python3 scripts/doctor.py
+```
+
+This checks:
+
+- whether Obsidian is installed
+- whether the vault structure exists
+- whether required env keys are present
+- whether the backend virtual environment exists
+
+### 7. Run the local client
 
 ```bash
 cd backend
