@@ -53,42 +53,31 @@ git clone <your-repo-url>
 cd feishu-obsidian-local
 ```
 
-### 2. Create or initialize a vault
+### 2. Run the local bootstrap script
 
-If you want the default vault:
+Fastest path:
 
 ```bash
-python3 scripts/init_vault.py
+python3 scripts/bootstrap_local.py
 ```
+
+This will:
+
+- create the default vault at `~/Documents/InsightVault`
+- copy the starter folders and templates
+- create `backend/.env`
+- create `backend/.venv`
+- install backend requirements
 
 If you want a custom vault path:
 
 ```bash
-python3 scripts/init_vault.py --vault-path "$HOME/Documents/MyInsightVault"
+python3 scripts/bootstrap_local.py --vault-path "$HOME/Documents/MyInsightVault"
 ```
 
-This creates:
+You can also double-click `setup.command` in Finder.
 
-- `00 Inbox`
-- `01 Sources`
-- `02 Themes`
-- `03 Ideas`
-- `04 Playbooks`
-- `05 Reviews`
-- `06 Answers`
-- `99 System`
-- `Assets`
-
-### 3. Prepare backend environment
-
-```bash
-python3 scripts/prepare_env.py
-cd backend
-python3 -m venv .venv
-./.venv/bin/pip install -r requirements.txt
-```
-
-### 4. Fill in your personal configuration
+### 3. Open your personal configuration
 
 Edit `backend/.env` and provide:
 
@@ -99,11 +88,19 @@ Edit `backend/.env` and provide:
 - `TAVILY_API_KEY`
 - `VAULT_ROOT`
 
-If you used a custom vault path, you can generate the file with:
+### 4. Open the created vault in Obsidian
 
-```bash
-python3 scripts/prepare_env.py --vault-path "$HOME/Documents/MyInsightVault" --force
-```
+The starter structure includes:
+
+- `00 Inbox`
+- `01 Sources`
+- `02 Themes`
+- `03 Ideas`
+- `04 Playbooks`
+- `05 Reviews`
+- `06 Answers`
+- `99 System`
+- `Assets`
 
 ### 5. Configure Feishu event mode
 
@@ -121,6 +118,7 @@ More detail:
 ### 6. Run the local client
 
 ```bash
+cd backend
 ./run_ws_client.sh
 ```
 
@@ -137,6 +135,12 @@ From this point:
   - clean Obsidian vault skeleton
 - `scripts/`
   - local setup helpers
+
+## First run guide
+
+See:
+
+- `FIRST_RUN.md`
 
 ## Persistence rules
 

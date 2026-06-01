@@ -13,7 +13,9 @@ Local Feishu ingest service for the clean public package.
 ## Setup
 
 ```bash
-cp .env.example .env
+cd ..
+python3 scripts/bootstrap_local.py --skip-install
+cd backend
 python3 -m venv .venv
 ./.venv/bin/pip install -r requirements.txt
 ```
@@ -29,6 +31,8 @@ Fill in `.env` with your own:
 ```bash
 ./run_ws_client.sh
 ```
+
+If you already used the root bootstrap script without `--skip-install`, the virtual environment and dependencies are already in place.
 
 ## Test
 
