@@ -143,6 +143,8 @@ cd backend
 ./run_ws_client.sh
 ```
 
+The startup script now performs its own preflight check. If setup is incomplete, it exits with a short actionable message instead of a Python traceback.
+
 From this point:
 
 - forwarded content goes to the vault

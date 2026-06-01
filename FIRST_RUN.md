@@ -60,6 +60,8 @@ cd backend
 ./run_ws_client.sh
 ```
 
+If something is still missing, the startup script exits with a short checklist instead of a raw Python error.
+
 ## What happens after setup
 
 - normal chat stays in Feishu
