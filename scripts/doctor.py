@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import argparse
+import subprocess
 from pathlib import Path
 
 
@@ -55,11 +56,59 @@ def parse_env(env_path: Path) -> dict[str, str]:
     return result
 
 
+def check_backend_runtime(python_path: Path) -> dict[str, str | bool]:
+    if not python_path.exists():
+        return {
+            "python_exists": False,
+            "imports_ok": False,
+            "runtime_message": f"Backend Python not found: {python_path}",
+            "python_path": str(python_path),
+        }
+
+    result = subprocess.run(
+        [
+            str(python_path),
+            "-c",
+            "import dotenv; import lark_oapi; print('ok')",
+        ],
+        capture_output=True,
+        text=True,
+    )
+    if result.returncode == 0:
+        return {
+            "python_exists": True,
+            "imports_ok": True,
+            "runtime_message": "Backend runtime imports look OK.",
+            "python_path": str(python_path),
+        }
+
+    message = result.stderr.strip() or result.stdout.strip() or "Unknown import failure"
+    return {
+        "python_exists": True,
+        "imports_ok": False,
+        "runtime_message": message,
+        "python_path": str(python_path),
+    }
+
+
 def build_report(vault_path: Path, env_path: Path, venv_path: Path, obsidian_app: Path | None) -> dict:
     env_values = parse_env(env_path)
     missing_vault_dirs = [name for name in REQUIRED_VAULT_DIRS if not (vault_path / name).exists()]
     missing_env_keys = [key for key in REQUIRED_ENV_KEYS if key not in env_values]
     blank_env_keys = [key for key in REQUIRED_ENV_KEYS if env_values.get(key, "") == ""]
+    python_path = venv_path / "bin" / "python"
+    runtime_check = check_backend_runtime(python_path)
+    long_connection_ready = (
+        obsidian_app is not None
+        and vault_path.exists()
+        and not missing_vault_dirs
+        and env_path.exists()
+        and not missing_env_keys
+        and not blank_env_keys
+        and venv_path.exists()
+        and runtime_check["python_exists"]
+        and runtime_check["imports_ok"]
+    )
     return {
         "obsidian_installed": obsidian_app is not None,
         "obsidian_app": str(obsidian_app) if obsidian_app else "",
@@ -71,6 +120,11 @@ def build_report(vault_path: Path, env_path: Path, venv_path: Path, obsidian_app
         "missing_env_keys": missing_env_keys,
         "blank_env_keys": blank_env_keys,
         "venv_exists": venv_path.exists(),
+        "backend_python_path": runtime_check["python_path"],
+        "backend_python_exists": runtime_check["python_exists"],
+        "runtime_imports_ok": runtime_check["imports_ok"],
+        "runtime_message": runtime_check["runtime_message"],
+        "long_connection_ready": long_connection_ready,
     }
 
 
@@ -83,6 +137,9 @@ def print_report(report: dict) -> None:
     print(f"Vault path: {report['vault_path']}")
     print(f"backend/.env exists: {'yes' if report['env_exists'] else 'no'}")
     print(f"backend/.venv exists: {'yes' if report['venv_exists'] else 'no'}")
+    print(f"Backend Python: {report['backend_python_path']}")
+    print(f"Backend runtime imports: {'yes' if report['runtime_imports_ok'] else 'no'}")
+    print(f"Runtime detail: {report['runtime_message']}")
 
     if report["missing_vault_dirs"]:
         print("Missing vault directories:")
@@ -99,16 +156,12 @@ def print_report(report: dict) -> None:
         for item in report["blank_env_keys"]:
             print(f"- {item}")
 
-    healthy = (
-        report["obsidian_installed"]
-        and report["vault_exists"]
-        and not report["missing_vault_dirs"]
-        and report["env_exists"]
-        and not report["missing_env_keys"]
-        and not report["blank_env_keys"]
-        and report["venv_exists"]
-    )
-    print(f"Ready to run: {'yes' if healthy else 'no'}")
+    print("Feishu long connection checklist:")
+    print("- App has bot capability enabled")
+    print("- Event subscription includes im.message.receive_v1")
+    print("- Event mode is set to 使用长连接接收事件")
+
+    print(f"Ready to run: {'yes' if report['long_connection_ready'] else 'no'}")
 
 
 def main() -> int:
@@ -125,16 +178,7 @@ def main() -> int:
     report = build_report(vault_path=vault_path, env_path=ENV_PATH, venv_path=VENV_PATH, obsidian_app=obsidian_app)
     print_report(report)
 
-    healthy = (
-        report["obsidian_installed"]
-        and report["vault_exists"]
-        and not report["missing_vault_dirs"]
-        and report["env_exists"]
-        and not report["missing_env_keys"]
-        and not report["blank_env_keys"]
-        and report["venv_exists"]
-    )
-    return 0 if healthy else 1
+    return 0 if report["long_connection_ready"] else 1
 
 
 if __name__ == "__main__":

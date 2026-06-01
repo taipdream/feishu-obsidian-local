@@ -32,6 +32,15 @@ Fill in `.env` with your own:
 ./run_ws_client.sh
 ```
 
+Before starting the client, it is recommended to run the root doctor:
+
+```bash
+cd ..
+python3 scripts/doctor.py
+```
+
+This catches missing Feishu keys, missing vault folders, and broken backend runtime imports before the long connection client starts.
+
 If you already used the root bootstrap script without `--skip-install`, the virtual environment and dependencies are already in place.
 
 ## Test

@@ -45,6 +45,14 @@ python3 scripts/bootstrap_local.py --vault-path "$HOME/Documents/MyInsightVault"
 python3 scripts/doctor.py
 ```
 
+The doctor will tell you whether:
+
+- Obsidian is installed
+- the vault folders are complete
+- the required Feishu keys are filled
+- the backend runtime can load its Feishu dependencies
+- the local setup is ready for long connection
+
 6. Start the local backend:
 
 ```bash

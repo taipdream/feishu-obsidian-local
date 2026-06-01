@@ -133,6 +133,8 @@ This checks:
 - whether the vault structure exists
 - whether required env keys are present
 - whether the backend virtual environment exists
+- whether the backend runtime can import its Feishu dependencies
+- whether the local setup is ready for Feishu long connection
 
 ### 7. Run the local client
 
