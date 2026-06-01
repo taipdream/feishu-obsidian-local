@@ -2,6 +2,10 @@
 
 Local-first Feishu to Obsidian knowledge capture system for macOS.
 
+If you just want the shortest install path, start here:
+
+- `QUICKSTART.md`
+
 This repository is a clean, shareable package extracted from a personal setup. It contains:
 
 - a local backend service for Feishu long connection

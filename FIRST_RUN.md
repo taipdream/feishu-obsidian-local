@@ -2,6 +2,8 @@
 
 This repository is meant to be set up locally on macOS with Obsidian already installed.
 
+If you want the shortest possible setup path, read `QUICKSTART.md` first.
+
 ## Fastest setup
 
 From the repository root:
